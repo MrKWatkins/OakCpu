@@ -26,9 +26,9 @@
   "api": {
     "generator": "sesharp",
     "assemblies": [
-      "src/MrKWatkins.OakCpu.M6502/bin/Release/net10.0/MrKWatkins.OakCpu.M6502.dll",
-      "src/MrKWatkins.OakCpu.Z80/bin/Release/net10.0/MrKWatkins.OakCpu.Z80.dll",
-      "src/MrKWatkins.OakCpu.Z80N/bin/Release/net10.0/MrKWatkins.OakCpu.Z80N.dll"
+      "src/MrKWatkins.OakCpu.M6502/bin/Release/net11.0/MrKWatkins.OakCpu.M6502.dll",
+      "src/MrKWatkins.OakCpu.Z80/bin/Release/net11.0/MrKWatkins.OakCpu.Z80.dll",
+      "src/MrKWatkins.OakCpu.Z80N/bin/Release/net11.0/MrKWatkins.OakCpu.Z80N.dll"
     ]
   }
 }

@@ -20,11 +20,11 @@ dotnet build src/OakCpu.slnx # Build all projects.
 (cd src && dotnet run --project MrKWatkins.OakCpu.CodeGenerator.Console --no-build) # Regenerate checked-in .generated.cs files for all CPUs. The generator finds OakCpu.slnx by searching upwards, so it must run from src.
 (cd src && dotnet run --project MrKWatkins.OakCpu.DocumentationGenerator.Console --no-build) # Regenerate the checked-in Markdown instruction documentation in docs/instructions for the Z80, Z80N and 6502. Also run from src.
 
-./src/MrKWatkins.OakCpu.Definitions.Tests/bin/Debug/net10.0/MrKWatkins.OakCpu.Definitions.Tests # Run the definitions model tests.
-./src/MrKWatkins.OakCpu.CodeGenerator.Tests/bin/Debug/net10.0/MrKWatkins.OakCpu.CodeGenerator.Tests # Run the code generator tests.
-./src/MrKWatkins.OakCpu.DocumentationGenerator.Tests/bin/Debug/net10.0/MrKWatkins.OakCpu.DocumentationGenerator.Tests # Run the documentation generator tests.
-./src/MrKWatkins.OakCpu.Z80.Tests/bin/Debug/net10.0/MrKWatkins.OakCpu.Z80.Tests # Run the Z80 emulator tests.
-./src/MrKWatkins.OakCpu.M6502.Tests/bin/Debug/net10.0/MrKWatkins.OakCpu.M6502.Tests # Run the 6502 emulator tests.
+./src/MrKWatkins.OakCpu.Definitions.Tests/bin/Debug/net11.0/MrKWatkins.OakCpu.Definitions.Tests # Run the definitions model tests.
+./src/MrKWatkins.OakCpu.CodeGenerator.Tests/bin/Debug/net11.0/MrKWatkins.OakCpu.CodeGenerator.Tests # Run the code generator tests.
+./src/MrKWatkins.OakCpu.DocumentationGenerator.Tests/bin/Debug/net11.0/MrKWatkins.OakCpu.DocumentationGenerator.Tests # Run the documentation generator tests.
+./src/MrKWatkins.OakCpu.Z80.Tests/bin/Debug/net11.0/MrKWatkins.OakCpu.Z80.Tests # Run the Z80 emulator tests.
+./src/MrKWatkins.OakCpu.M6502.Tests/bin/Debug/net11.0/MrKWatkins.OakCpu.M6502.Tests # Run the 6502 emulator tests.
 
 dotnet format src/OakCpu.slnx # Format the source code.
 ```
@@ -92,7 +92,7 @@ The merge is performed by `YamlFile.Merge`, before validation:
 - Never leave unnecessary `using` statements.
 - Never add `<Reference>` elements to project files; use `<ProjectReference>` or `<PackageReference>`.
 - Global usings are supplied by `MrKWatkins.CSharpConventions`: `System.Diagnostics.CodeAnalysis`, `System.Diagnostics.Contracts`, `PureAttribute`, and `JetBrains.Annotations`.
-- Target framework is `net10.0`; warnings are errors; packages are centrally managed in `src/Directory.Packages.props`.
+- Target framework is `net11.0`; warnings are errors; packages are centrally managed in `src/Directory.Packages.props`.
 
 ## Testing Conventions
 
@@ -114,7 +114,7 @@ The merge is performed by `YamlFile.Merge`, before validation:
 
 - Handwritten Markdown lives in `docs/content`; guide navigation and all three API assembly inputs (6502, Z80 and Z80N) are configured in `docs/site.json`.
 - Sesharp, Vale and VitePress run in the shared documentation image. Generated APIs and site output stay in ignored `artifacts`; never commit them.
-- Preview with `python3 docs/preview.py` or the JetBrains **Preview documentation** run configuration, then open `http://localhost:5173/OakCpu/`. Docker and the .NET 10 SDK are required.
+- Preview with `python3 docs/preview.py` or the JetBrains **Preview documentation** run configuration, then open `http://localhost:5173/OakCpu/`. Docker and the .NET 11 SDK are required.
 - Build and Release call `MrKWatkins/build/dotnet/project`. Release can publish packages, documentation, or both, using NuGet trusted publishing.
 - Handwritten documentation should link to generated APIs under `api/` and Microsoft's API docs (https://learn.microsoft.com/en-us/dotnet/api/) for framework types and members.
 - `ReadMe.md` gives a brief summary of the project, links to the full documentation, and is included in the NuGet package.
